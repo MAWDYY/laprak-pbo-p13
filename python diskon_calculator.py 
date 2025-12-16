@@ -1,0 +1,24 @@
+class DiskonCalculator:
+    def __init__(self, harga_awal: float, diskon_persen: float):
+        self.harga_awal = harga_awal
+        self.diskon_persen = diskon_persen
+
+    def hitung_diskon(self) -> float:
+        # Harga setelah diskon
+        harga_setelah_diskon = self.harga_awal - (
+            self.harga_awal * self.diskon_persen / 100
+        )
+
+        # BUG: PPN 10% ditambahkan dua kali
+        ppn = harga_setelah_diskon * 0.10
+        harga_setelah_diskon += ppn
+
+        harga_akhir = harga_setelah_diskon + (harga_setelah_diskon * 0.10)
+
+        return harga_akhir
+
+
+if __name__ == "__main__":
+    kalkulator = DiskonCalculator(100000, 10)
+    hasil = kalkulator.hitung_diskon()
+    print("Harga akhir:", hasil)
